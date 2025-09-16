@@ -1,6 +1,7 @@
 #include <iostream>
 #include <conio.h>
 #include <windows.h>
+
 using namespace std;
 
 int main()
@@ -8,10 +9,10 @@ int main()
 	//>,<,<=,>=,==,!=
 	int PlayerX = 0;
 	int PlayerY = 0;
+	bool bIsRunning = true;
 
-	while (true)
+	while (bIsRunning)
 	{
-
 		int KeyCode = _getch();
 
 		if (KeyCode == 'w')
@@ -30,12 +31,18 @@ int main()
 		{
 			PlayerX++;
 		}
+		else if (KeyCode == 'q')
+		{
+			bIsRunning = false;
+		}
+		system("cls");
+
 		COORD Cur;
 		Cur.X = PlayerX;
 		Cur.Y = PlayerY;
 		SetConsoleCursorPosition(GetStdHandle(STD_OUTPUT_HANDLE), Cur);
 		cout << "p" << endl;
-		system("cls");
 	}
+
 	return 0;
 }
